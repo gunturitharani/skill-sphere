@@ -73,53 +73,86 @@ export default function AdminProjects() {
         )}
       </div>
 
-    <Modal
+ <Modal
   open={!!reviewing}
   onClose={() => setReviewing(null)}
-  title={`Review: ${reviewing?.projectName || ''}`}
+  title={`Review: ${reviewing?.projectName || ""}`}
 >
   <p className="text-muted mb-16" style={{ fontSize: "0.85rem" }}>
     Submitted by {reviewing?.studentName}.
   </p>
 
   <div className="field">
-  <label>Description</label>
-  <p>{reviewing?.description || "N/A"}</p>
-</div>
-
-<div className="field">
-  <label>Technologies Used</label>
-  <p>{reviewing?.technologiesUsed || "N/A"}</p>
-</div>
-
-{reviewing?.githubLink && (
-  <div className="field">
-    <label>GitHub Repository</label>
-    <br />
-    <a
-      href={reviewing.githubLink}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      🔗 View GitHub Repository
-    </a>
+    <label>Description</label>
+    <p>{reviewing?.description || "N/A"}</p>
   </div>
-)}
 
-{reviewing?.liveUrl && (
   <div className="field">
-    <label>Live Project</label>
-    <br />
-    <a
-      href={reviewing.liveUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      🔗 Open Live Project
-    </a>
+    <label>Technologies Used</label>
+    <p>{reviewing?.technologiesUsed || "N/A"}</p>
   </div>
-)}
+
+  {reviewing?.githubLink && (
+    <div className="field">
+      <label>GitHub Repository</label>
+      <br />
+      <a href={reviewing.githubLink} target="_blank" rel="noopener noreferrer">
+        🔗 View GitHub Repository
+      </a>
+    </div>
+  )}
+
+  {reviewing?.liveUrl && (
+    <div className="field">
+      <label>Live Project</label>
+      <br />
+      <a href={reviewing.liveUrl} target="_blank" rel="noopener noreferrer">
+        🔗 Open Live Project
+      </a>
+    </div>
+  )}
+
+  <div className="field mt-16">
+    <label>Remarks</label>
+    <textarea
+      value={remarks}
+      onChange={(e) => setRemarks(e.target.value)}
+      rows={4}
+      placeholder="Enter remarks..."
+      style={{
+        width: "100%",
+        padding: "10px",
+        borderRadius: "8px",
+        border: "1px solid #ccc",
+      }}
+    />
+  </div>
+
+  <div
+    style={{
+      display: "flex",
+      justifyContent: "flex-end",
+      gap: "12px",
+      marginTop: "20px",
+    }}
+  >
+    <button
+      className="btn btn-danger"
+      onClick={() => handleReview("REJECTED")}
+    >
+      Reject
+    </button>
+
+    <button
+      className="btn btn-primary"
+      onClick={() => handleReview("APPROVED")}
+    >
+      Approve
+    </button>
+  </div>
 </Modal>
-    </>
-  );
+
+</>
+);
 }
+    
